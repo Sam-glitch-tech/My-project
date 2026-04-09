@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Project | NexusHack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">NEXUS<span class="gradient-text">HACK</span></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="judging.html">Leaderboard</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </nav>
+
+    <div style="min-height: 100vh; padding: 120px 20px;">
+        <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+            <div id="auth-check-failed" class="hidden text-center">
+                <i data-lucide="lock" style="width: 60px; height: 60px; color: var(--accent); margin-bottom: 2rem;"></i>
+                <h2>Access Restricted</h2>
+                <p class="mb-4">You must be registered to submit a project.</p>
+                <a href="registration.html" class="btn btn-primary">Register Now</a>
+            </div>
+
+            <div id="submission-container">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                    <div>
+                        <h2 style="text-align: left; margin-bottom: 0.5rem;">Project <span class="gradient-text">Submission</span></h2>
+                        <p>Tell us what you've built during the hackathon.</p>
+                    </div>
+                    <div class="glass-card" style="padding: 1rem; border-color: var(--accent);">
+                        <div id="deadline-timer" style="font-weight: 800; color: var(--accent); font-size: 1.2rem;">00:00:00</div>
+                        <div style="font-size: 0.7rem; text-transform: uppercase;">Until Deadline</div>
+                    </div>
+                </div>
+
+                <form id="submission-form">
+                    <div class="form-group">
+                        <label for="project-name">Project Name</label>
+                        <input type="text" id="project-name" required placeholder="My Awesome Project">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="track">Track / Theme</label>
+                        <select id="track" required>
+                            <option value="">Select a Track</option>
+                            <option value="AI/ML">AI & Machine Learning</option>
+                            <option value="DeFi">Decentralized Finance</option>
+                            <option value="Climate">Climate Tech</option>
+                            <option value="Universal">Universal Access</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description (Explain the problem and your solution)</label>
+                        <textarea id="description" rows="5" required placeholder="Describe your project here..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tech-stack">Tech Stack (Comma separated)</label>
+                        <input type="text" id="tech-stack" required placeholder="React, Node.js, TensorFlow, etc.">
+                    </div>
+
+                    <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="github">GitHub Repository Link</label>
+                            <input type="url" id="github" required placeholder="https://github.com/user/repo">
+                        </div>
+                        <div class="form-group">
+                            <label for="demo">Demo Video Link (Loom/YouTube)</label>
+                            <input type="url" id="demo" placeholder="https://youtube.com/watch?v=...">
+                        </div>
+                    </div>
+
+                    <div class="glass-card mb-4" style="background: var(--bg-surface);">
+                        <h4 class="mb-2">Team Details</h4>
+                        <div id="team-info-display">
+                            <p id="display-team-name" style="color: white; font-weight: 600;">Team: Solo</p>
+                            <p id="display-team-members" style="font-size: 0.9rem;">Member: John Doe</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Final Project</button>
+                </form>
+            </div>
+
+            <!-- Success Receipt -->
+            <div id="success-view" class="hidden text-center">
+                <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem;">
+                    <i data-lucide="award" style="color: var(--secondary); width: 40px; height: 40px;"></i>
+                </div>
+                <h2 class="mb-2">Submission Received!</h2>
+                <p class="mb-4">Great job! You've successfully submitted your project for judging.</p>
+                
+                <div class="glass-card mb-4" style="text-align: left; background: var(--bg-surface);">
+                    <h4 id="receipt-project-name" class="mb-2">Project Name</h4>
+                    <p id="receipt-id" style="font-family: monospace;">Submission ID: SUB-99881</p>
+                    <p id="receipt-time" style="font-size: 0.8rem;">Submitted on: May 12, 2026</p>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <a href="judging.html" class="btn btn-primary" style="flex: 1;">View Leaderboard</a>
+                    <a href="index.html" class="btn btn-outline" style="flex: 1;">Back Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/submission.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

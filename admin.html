@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | NexusHack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">NEXUS<span class="gradient-text">HACK</span></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="judging.html">Leaderboard</a>
+            <button id="logout-btn" class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.8rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div id="admin-login-screen" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+        <div class="glass-card" style="width: 100%; max-width: 400px; text-align: center;">
+            <i data-lucide="shield-check" style="width: 48px; height: 48px; color: var(--primary); margin-bottom: 2rem;"></i>
+            <h2 class="mb-4">Admin <span class="gradient-text">Access</span></h2>
+            <form id="admin-login-form">
+                <div class="form-group" style="text-align: left;">
+                    <label for="admin-pass">Master Password</label>
+                    <input type="password" id="admin-pass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="hidden" style="padding: 120px 20px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                <h1>Admin <span class="gradient-text">Panel</span></h1>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline" id="announce-winners-btn">Announce Winners</button>
+                    <button class="btn btn-secondary" style="background-color: var(--secondary); color: white;" id="export-csv-btn">Export Data (CSV)</button>
+                </div>
+            </div>
+
+            <div class="grid-4 mb-4">
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <h4 style="opacity: 0.6; font-size: 0.8rem;">TOTAL PARTICIPANTS</h4>
+                    <h2 id="stat-participants" style="margin: 0;">0</h2>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <h4 style="opacity: 0.6; font-size: 0.8rem;">TOTAL TEAMS</h4>
+                    <h2 id="stat-teams" style="margin: 0;">0</h2>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <h4 style="opacity: 0.6; font-size: 0.8rem;">SUBMISSIONS</h4>
+                    <h2 id="stat-submissions" style="margin: 0;">0</h2>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <h4 style="opacity: 0.6; font-size: 0.8rem;">AVG SCORE</h4>
+                    <h2 id="stat-avg-score" style="margin: 0;">0</h2>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="glass-card mb-4">
+                <h4>Track <span class="gradient-text">Distribution</span></h4>
+                <div id="track-chart" class="bar-chart">
+                    <!-- Bars injected by JS -->
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                <button class="btn admin-tab-btn active" data-tab="participants-list" style="background: transparent;">Participants</button>
+                <button class="btn admin-tab-btn" data-tab="submissions-list" style="background: transparent;">Submissions</button>
+            </div>
+
+            <!-- Participants Table -->
+            <div id="participants-list-tab" class="admin-tab-content">
+                <div class="glass-card" style="padding: 0; overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; min-width: 800px;">
+                        <thead style="background: rgba(255, 255, 255, 0.05);">
+                            <tr>
+                                <th style="padding: 1rem;">ID</th>
+                                <th style="padding: 1rem;">Name</th>
+                                <th style="padding: 1rem;">Email</th>
+                                <th style="padding: 1rem;">College</th>
+                                <th style="padding: 1rem;">Team</th>
+                                <th style="padding: 1rem;">Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participants-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Submissions Table -->
+            <div id="submissions-list-tab" class="admin-tab-content hidden">
+                <div class="glass-card" style="padding: 0; overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; min-width: 800px;">
+                        <thead style="background: rgba(255, 255, 255, 0.05);">
+                            <tr>
+                                <th style="padding: 1rem;">ID</th>
+                                <th style="padding: 1rem;">Project</th>
+                                <th style="padding: 1rem;">Track</th>
+                                <th style="padding: 1rem;">GitHub</th>
+                                <th style="padding: 1rem;">Score</th>
+                                <th style="padding: 1rem;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="submissions-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Dangerous Zone -->
+            <div style="margin-top: 6rem; padding: 2rem; border: 1px dashed var(--accent); border-radius: var(--radius); opacity: 0.7;">
+                <h4>Dangerous <span class="gradient-text">Zone</span></h4>
+                <p class="mb-2" style="font-size: 0.85rem;">Permanently delete all project data including participants, teams, and submissions.</p>
+                <button class="btn btn-danger" id="factory-reset-btn" style="font-size: 0.8rem; padding: 0.5rem 1rem;">Reset System Data</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .admin-tab-btn { color: var(--text-secondary); padding: 0.5rem 1rem; }
+        .admin-tab-btn.active { color: var(--primary); font-weight: 700; border-bottom: 2px solid var(--primary); border-radius: 0; }
+        td { padding: 1rem; font-size: 0.9rem; border-bottom: 1px solid var(--border); }
+    </style>
+
+    <script src="js/utils.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusHack | The Future of Innovation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">NEXUS<span class="gradient-text">HACK</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#prizes">Prizes</a>
+            <a href="#sponsors">Sponsors</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#faq">FAQ</a>
+            <a href="registration.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem;">Register Now</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('assets/hero-bg.png') center/cover no-repeat; min-height: 100vh; display: flex; align-items: center; text-align: center; padding-top: 80px; position: relative; overflow: hidden;">
+        <canvas id="hero-particles"></canvas>
+        <div style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+            <h1 style="font-size: clamp(3rem, 8vw, 5rem);" class="reveal">Code the <span class="gradient-text glow-text">Unthinkable.</span></h1>
+            <p style="font-size: 1.5rem; margin-bottom: 3rem; color: #cbd5e1;" class="reveal">The ultimate 48-hour innovation marathon where the brightest minds build the future.</p>
+            
+            <div id="countdown" class="grid-4 mb-4 reveal" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div id="days" style="font-size: 2.5rem; font-weight: 800;">00</div>
+                    <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Days</div>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div id="hours" style="font-size: 2.5rem; font-weight: 800;">00</div>
+                    <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Hours</div>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div id="minutes" style="font-size: 2.5rem; font-weight: 800;">00</div>
+                    <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Minutes</div>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div id="seconds" style="font-size: 2.5rem; font-weight: 800;">00</div>
+                    <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Seconds</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="registration.html" class="btn btn-primary">Join the Race</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+
+            <div id="winner-banner" class="hidden" style="margin-top: 3rem; padding: 1.5rem; border: 2px solid var(--secondary); border-radius: var(--radius); background: rgba(16, 185, 129, 0.1);">
+                <h3 style="color: var(--secondary);">✨ Winners have been Announced! ✨</h3>
+                <a href="judging.html" class="gradient-text" style="text-decoration: none; font-weight: 700;">Check the Leaderboard →</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="reveal">
+        <h2>About the <span class="gradient-text">Event</span></h2>
+        <div class="grid-3">
+            <div class="glass-card">
+                <i data-lucide="zap" style="color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3>Innovation First</h3>
+                <p>We're looking for projects that challenge the status quo and solve real-world problems with creative tech.</p>
+            </div>
+            <div class="glass-card">
+                <i data-lucide="users" style="color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h3>Collaboration</h3>
+                <p>Work solo or form teams of up to 4. Diversity in skills leads to the most impactful solutions.</p>
+            </div>
+            <div class="glass-card">
+                <i data-lucide="target" style="color: var(--accent); margin-bottom: 1rem;"></i>
+                <h3>The Themes</h3>
+                <p>Focus tracks: AI/ML, Decentralized Finance, Climate Tech, and Universal Access.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prizes" style="background: rgba(30, 41, 59, 0.3);" class="reveal">
+        <h2>Legendary <span class="gradient-text">Prizes</span></h2>
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <img src="assets/prizes.png" alt="Prizes" loading="lazy" style="max-width: 600px; width: 100%; filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.3));">
+        </div>
+        <div class="grid-3">
+            <div class="glass-card text-center">
+                <h2 style="color: gold; margin-bottom: 0.5rem;">$5,000</h2>
+                <h3>1st Place</h3>
+                <p>Plus Premium Mentorship & Incubation support.</p>
+            </div>
+            <div class="glass-card text-center" style="border-color: #cbd5e1;">
+                <h2 style="color: #cbd5e1; margin-bottom: 0.5rem;">$3,000</h2>
+                <h3>2nd Place</h3>
+                <p>Cloud credits and hardware goodies.</p>
+            </div>
+            <div class="glass-card text-center" style="border-color: #cd7f32;">
+                <h2 style="color: #cd7f32; margin-bottom: 0.5rem;">$1,500</h2>
+                <h3>3rd Place</h3>
+                <p>Exclusive NexusHack swag kits.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sponsors">
+        <h2>Our <span class="gradient-text">Sponsors</span></h2>
+        <div class="grid-4">
+            <div class="glass-card text-center" style="padding: 1.5rem; display: flex; align-items: center; justify-content: center; min-height: 100px;">
+                <span style="font-weight: 800; font-size: 1.2rem; opacity: 0.5;">TECH GIANT</span>
+            </div>
+            <div class="glass-card text-center" style="padding: 1.5rem; display: flex; align-items: center; justify-content: center; min-height: 100px;">
+                <span style="font-weight: 800; font-size: 1.2rem; opacity: 0.5;">CLOUD CORE</span>
+            </div>
+            <div class="glass-card text-center" style="padding: 1.5rem; display: flex; align-items: center; justify-content: center; min-height: 100px;">
+                <span style="font-weight: 800; font-size: 1.2rem; opacity: 0.5;">DATA FLOW</span>
+            </div>
+            <div class="glass-card text-center" style="padding: 1.5rem; display: flex; align-items: center; justify-content: center; min-height: 100px;">
+                <span style="font-weight: 800; font-size: 1.2rem; opacity: 0.5;">CRYPTO LAB</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="reveal">
+        <h2>Event <span class="gradient-text">Timeline</span></h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="glass-card mb-2" style="display: flex; gap: 2rem; align-items: center;">
+                <div style="font-weight: 800; color: var(--primary); min-width: 100px;">MAY 09</div>
+                <div>
+                    <h4>Opening Ceremony</h4>
+                    <p>Kickoff, keynote speaker, and team formation mixer.</p>
+                </div>
+            </div>
+            <div class="glass-card mb-2" style="display: flex; gap: 2rem; align-items: center; border-left: 4px solid var(--primary);">
+                <div style="font-weight: 800; color: var(--primary); min-width: 100px;">MAY 10</div>
+                <div>
+                    <h4>Hacking Period</h4>
+                    <p>48 hours of intense building with 24/7 mentor support.</p>
+                </div>
+            </div>
+            <div class="glass-card mb-2" style="display: flex; gap: 2rem; align-items: center;">
+                <div style="font-weight: 800; color: var(--primary); min-width: 100px;">MAY 12</div>
+                <div>
+                    <h4>Submission & Demo</h4>
+                    <p>Final project submission and live demo sessions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item mb-2">
+                <div class="glass-card faq-toggle" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                    <h4 style="margin: 0;">Who can participate?</h4>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="faq-content hidden" style="padding: 1.5rem; color: var(--text-secondary);">
+                    Anyone over 18 with a passion for building. Students, professionals, and enthusiasts are all welcome!
+                </div>
+            </div>
+            <div class="faq-item mb-2">
+                <div class="glass-card faq-toggle" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                    <h4 style="margin: 0;">Is it free?</h4>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="faq-content hidden" style="padding: 1.5rem; color: var(--text-secondary);">
+                    Yes, NexusHack is 100% free for all participants, including meals and swags for on-site attendees.
+                </div>
+            </div>
+            <div class="faq-item mb-2">
+                <div class="glass-card faq-toggle" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                    <h4 style="margin: 0;">What is the team size?</h4>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="faq-content hidden" style="padding: 1.5rem; color: var(--text-secondary);">
+                    You can participate solo or in teams of up to 4 members.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 class="nav-logo">NEXUS<span class="gradient-text">HACK</span></h2>
+        <p class="mb-2">Empowering the next generation of builders.</p>
+        <div class="nav-links" style="display: flex; justify-content: center; margin-bottom: 2rem;">
+            <a href="#">X (Twitter)</a>
+            <a href="#">Discord</a>
+            <a href="#">GitHub</a>
+        </div>
+        <p style="font-size: 0.9rem;">&copy; 2026 NexusHack Council. All rights reserved.</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/landing.js"></script>
+    <script>
+        lucide.createIcons();
+        
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW Registered'))
+                    .catch(err => console.log('SW Registration Failed', err));
+            });
+        }
+    </script>
+</body>
+</html>
